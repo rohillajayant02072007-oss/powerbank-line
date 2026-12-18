@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Bank Production Line – Advanced Programming Project</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;max-width:820px;margin:0 auto;padding:24px;line-height:1.6;color:#222}
+  h1{color:#e2490b;margin-bottom:4px} .sub{color:#666;margin-top:0}
+  img{max-width:100%;border:1px solid #ccc;border-radius:6px;margin:8px 0}
+  figcaption{font-size:14px;color:#666;margin-bottom:16px}
+  a{color:#e2490b}
+</style>
+</head>
+<body>
+<h1>Power Bank Production Line</h1>
+<p class="sub">Advanced Programming Project · SRH Fernhochschule · Applied Mechatronics · Jayant Rohilla</p>
+
+<p>This project simulates a manufacturing line that assembles a 10,000&nbsp;mAh power bank in four stations: casing, battery cell, charging PCB, and USB port with end cap. Each station measures a value (casing length, cell capacity, output voltage, pull-out force). If a value is outside its tolerance, the part is marked defective and the reason is shown, for example “Cell capacity 9420&nbsp;mAh below minimum 9500&nbsp;mAh”.</p>
+
+<figure>
+  <img src="hmi.png" alt="HMI of the production line with Start, Stop and Reset buttons">
+  <figcaption>Web HMI with Start/Stop/Reset, machine state, temperature, part counters and defect reasons.</figcaption>
+</figure>
+
+<p>The backend is written in Python. It contains a state machine (Idle, Running, Stopped, Faulted) and simulates machine faults such as overtemperature and mechanical jams. A Flask web server provides the HMI, and every second the program writes temperature, machine state, parts produced, good parts, defective parts and reject reasons to an InfluxDB database.</p>
+
+<figure>
+  <img src="grafana.png" alt="Grafana dashboard showing machine state, temperature and parts produced">
+  <figcaption>Grafana dashboard fed from InfluxDB.</figcaption>
+</figure>
+
+<p>Grafana reads the data from InfluxDB and displays machine state, parts produced, good and defective parts, temperature over time, and a chart of defects by reason. The whole system (Python app, InfluxDB and Grafana) runs with one command, <code>docker compose up</code>. The code is versioned with Git and hosted on GitHub, and I used Claude as an AI assistant to generate and debug the code, as documented in the appendix of my report.</p>
+
+<p>Source code: <a href="https://github.com/rohillajayant02072007-oss/powerbank-line">github.com/rohillajayant02072007-oss/powerbank-line</a></p>
+</body>
+</html>
