@@ -1,0 +1,114 @@
+<!DOCTYPE HTML>
+<!--
+	Solid State by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Power Bank Production Line</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Simulated power bank production line with Python, InfluxDB, Grafana and Docker. Advanced Programming project, SRH Fernhochschule." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Page Wrapper -->
+			<div id="page-wrapper">
+
+				<!-- Header -->
+					<header id="header" class="alt">
+						<h1><a href="index.html">Power Bank Production Line</a></h1>
+						<nav>
+							<a href="#menu">Menu</a>
+						</nav>
+					</header>
+
+				<!-- Menu -->
+					<nav id="menu">
+						<div class="inner">
+							<h2>Menu</h2>
+							<ul class="links">
+								<li><a href="index.html">Home</a></li>
+								<li><a href="#one">Production line</a></li>
+								<li><a href="#two">Data and dashboard</a></li>
+								<li><a href="#three">Tools</a></li>
+								<li><a href="https://github.com/rohillajayant02072007-oss/powerbank-line">Source code</a></li>
+							</ul>
+							<a href="#" class="close">Close</a>
+						</div>
+					</nav>
+
+				<!-- Banner -->
+					<section id="banner">
+						<div class="inner">
+							<div class="logo"><span class="icon solid fa-battery-full"></span></div>
+							<h2>Power Bank Production Line</h2>
+							<p>A simulated assembly line with Python, InfluxDB and Grafana</p>
+						</div>
+					</section>
+
+				<!-- Wrapper -->
+					<section id="wrapper">
+
+						<!-- One -->
+							<section id="one" class="wrapper style1">
+								<div class="inner">
+									<h2 class="major">The production line</h2>
+									<p>This project simulates a production line that assembles a 10,000&nbsp;mAh power bank in four stations: casing, battery cell, charging circuit board, and USB port with end cap. Each station checks one measured value. If a part is outside its tolerance, it is marked defective and the reason is shown, for example “USB port pull-out force 14.4&nbsp;N below minimum 15&nbsp;N”.</p>
+									<p>The control logic is written in Python as a state machine with the states idle, running, stopped and faulted. Overtemperature and mechanical jams are simulated as machine faults. The operator uses a web HMI with Start, Stop and Reset buttons, which shows the state, the part counters, the defect reasons and the fault messages.</p>
+									<span class="image fit"><img src="images/hmi.png" alt="Web HMI of the production line showing state RUNNING, temperature, produced, good and defective parts, and the reason for a rejected part" /></span>
+								</div>
+							</section>
+
+						<!-- Two -->
+							<section id="two" class="wrapper alt style2">
+								<div class="inner">
+									<h2 class="major">Data and dashboard</h2>
+									<p>Every second the program writes the temperature, the machine state and the number of good and defective parts to an InfluxDB database. A Grafana dashboard reads this data and shows it live. The Python app, InfluxDB and Grafana run together with Docker Compose, and the whole system starts with the command <code>docker compose up --build</code>.</p>
+									<span class="image fit"><img src="images/grafana.png" alt="Grafana dashboard with machine state, parts produced, good parts, defective parts, temperature and defects by reason" /></span>
+								</div>
+							</section>
+
+						<!-- Three -->
+							<section id="three" class="wrapper style3">
+								<div class="inner">
+									<h2 class="major">Tools</h2>
+									<p>The code is versioned with Git and hosted on GitHub, and this page is published with GitHub Pages. I used Claude as an AI assistant to generate and debug the code, and I documented the prompts, errors and corrections in my project report. The project was created for the Advanced Programming course in Applied Mechatronics at SRH Fernhochschule.</p>
+									<ul class="actions">
+										<li><a href="https://github.com/rohillajayant02072007-oss/powerbank-line" class="button">Source code on GitHub</a></li>
+									</ul>
+								</div>
+							</section>
+
+					</section>
+
+				<!-- Footer -->
+					<section id="footer">
+						<div class="inner">
+							<h2 class="major">Project details</h2>
+							<ul class="contact">
+								<li class="icon solid fa-user">Jayant Rohilla</li>
+								<li class="icon solid fa-graduation-cap">Advanced Programming, Applied Mechatronics<br />SRH Fernhochschule</li>
+								<li class="icon brands fa-github"><a href="https://github.com/rohillajayant02072007-oss/powerbank-line">github.com/rohillajayant02072007-oss/powerbank-line</a></li>
+							</ul>
+							<ul class="copyright">
+								<li>&copy; Jayant Rohilla. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
